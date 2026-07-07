@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <title>Space Update — Report Builder</title>
+  <link rel="stylesheet" href="index.css">
+  <script src="index.js"></script>
+
+</head>
+<body>
+  <header>
+    <span class="rocket">🚀</span>
+      <div class="titlewrap">
+        <h1>Space Update</h1>
+        <div class="sub">Report Builder — Alter Space</div>
+      </div>
+      <div class="report-time-wrap">
+        <label for="updateTime">Report time</label>
+        <input type="time" id="updateTime">
+      </div>
+  </header>
+
+<main>
+  <div class="card">
+    <h2><span class="h2icon">👥</span> Time &amp; Occupancy</h2>
+
+    <h3>Walk-in Clients</h3>
+    <div id="occWalkinList"></div>
+    <button class="add-btn" onclick="addPerson(occWalkin,'occWalkinList')">+ Add person</button>
+
+    <h3>Membership</h3>
+    <div id="occMembershipList"></div>
+    <button class="add-btn" onclick="addPerson(occMembership,'occMembershipList')">+ Add person</button>
+
+    <h3>Flexipass</h3>
+    <div id="occFlexiList"></div>
+    <button class="add-btn" onclick="addPerson(occFlexi,'occFlexiList')">+ Add person</button>
+
+    <h3>East Room</h3>
+    <div id="occGuest1List"></div>
+    <button class="add-btn" onclick="addPerson(occGuest1,'occGuest1List')">+ Add person</button>
+
+    <h3>West Room</h3>
+    <div id="occGuest2List"></div>
+    <button class="add-btn" onclick="addPerson(occGuest2,'occGuest2List')">+ Add person</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="h2icon">💡</span> Lights <span class="badge">type the specific fixture name, tap switch to flip ON/OFF</span></h2>
+      <div class="list-col-labels">
+        <span class="lbl-icon"></span>
+        <span class="lbl-toggle">On</span>
+        <span class="lbl-name">Which light (edit freely)</span>
+        <span class="lbl-time">Time</span>
+        <span class="lbl-del"></span>
+      </div>
+    <div id="lightList"></div>
+    <button class="add-btn" onclick="addItem(lights,'lightList',false,'bulb')">+ Add light</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="h2icon">🌀</span> Aircons &amp; Circulation</h2>
+    <h3>Aircons (timed)</h3>
+      <div class="list-col-labels">
+        <span class="lbl-icon"></span>
+        <span class="lbl-toggle">On</span>
+        <span class="lbl-name">Which aircon (edit freely)</span>
+        <span class="lbl-time">Time</span>
+        <span class="lbl-del"></span>
+      </div>
+    <div id="airconList"></div>
+    <button class="add-btn" onclick="addItem(aircons,'airconList',false,'fan')">+ Add aircon</button>
+    <h3>Fan Circulation (on/off only)</h3>
+      <div class="list-col-labels">
+        <span class="lbl-icon"></span>
+        <span class="lbl-toggle">On</span>
+        <span class="lbl-name">Which fan (edit freely)</span>
+        <span class="lbl-del"></span>
+      </div>
+    <div id="fanList"></div>
+    <button class="add-btn" onclick="addItem(fans,'fanList',true,'fan')">+ Add fan</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="h2icon">🧹</span> Space Tasks</h2>
+    <div id="taskList"></div>
+    <button class="add-btn" onclick="addCheck(tasks,'taskList')">+ Add task</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="h2icon">🪟</span> Glass &amp; Mirrors</h2>
+    <div id="glassList"></div>
+    <button class="add-btn" onclick="addCheck(glass,'glassList')">+ Add item</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="h2icon">🚿</span> Washroom / Bathroom (WC)</h2>
+    <div id="wcList"></div>
+    <button class="add-btn" onclick="addCheck(wc,'wcList')">+ Add item</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="h2icon">📸</span> Endorsements &amp; Reminders</h2>
+    <textarea id="introNote" rows="2" placeholder="Intro line, e.g. 'As we rebuild this habit...'"></textarea>
+    <h3>Photo endorsement items</h3>
+
+    <div id="endorseList"></div>
+    
+    <button class="add-btn" onclick="addCheck(endorsements,'endorseList')">+ Add item</button>
+    <h3>Additional announcements / things to remember</h3>
+    <textarea id="extraNotes" rows="3" placeholder="Anything else to flag this shift..."></textarea>
+    <span class="cat-label" style="margin-top:10px;">Closing tag line (check to include, edit text freely)</span>
+
+    <div class="check-row" style="margin-top:2px; border:none;">
+      <input type="checkbox" id="includeTag" checked>
+      <input type="text" id="tagLineText" value="SEND PHOTO ENDORSEMENTS">
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <button id="previewBtn" onclick="preview()">Preview</button>
+  <button id="copyBtn" onclick="copyReport()">Copy Report</button>
+</footer>
+
+  <div id="overlay" onclick="if(event.target===this) closePreview()">
+    <div id="sheet">
+      <h3>Ready to paste</h3>
+      <pre id="previewText"></pre>
+      <button id="closeSheet" onclick="closePreview()">Close</button>
+    </div>
+  </div>
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+</body>
+</html>
