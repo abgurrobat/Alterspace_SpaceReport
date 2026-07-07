@@ -1,44 +1,3 @@
-//the constants below are the default values for the report. They can be modified in the code, but not through the UI.
-const defaultLights = [
-  {name:"KITCHEN AFT WHITE LIGHT (LEFT)", on:false, time:"21:25"},
-  {name:"KITCHEN AFT WHITE LIGHT (RIGHT)", on:false, time:"21:25"},
-];
-
-const defaultAircons = [
-  {name:"AIRCON - LIVING ROOM", on:true, time:"15:25"},
-  {name:"AIRCON - KITCHEN AFT", on:true, time:"15:25"},
-];
-
-const defaultFans = [
-  {name:"CEILING FAN CIRCULATION", on:false},
-];
-
-const defaultTasks = [
-  {text:"Dry leaves swept outside the space", done:true},
-  {text:"Stairs Brushed", done:true},
-];
-
-const defaultGlass = [
-  {text:"Main Door Glass Wiped", done:true},
-  {text:"West Glass Wiped", done:true},
-];
-
-const defaultWc = [
-  {text:"WR Glass Wiped", done:true},
-  {text:"Wiped mirror", done:true},
-  {text:"Shower curtain sprayed w/ fab con", done:true},
-  {text:"Wiped and sanitized door inside and outside with alcohol", done:true}
-];
-
-const defaultIntro =
-"As we rebuild this habit on mastering our basic roles, please send PHOTO endorsements of task completion:";
-
-const defaultEndorsements = [
-  {text:"WC Condition", done:true},
-  {text:"Cutlery upkeep", done:true},
-  {text:"Water barrels", done:true},
-];
-
 let lights = [], aircons = [], fans = [], tasks = [], glass = [], wc = [], endorsements = [];
 let occWalkin = [], occMembership = [], occFlexi = [], occGuest1 = [], occGuest2 = [];
 
@@ -49,16 +8,7 @@ function nowTime(){
 
 function init(){
   document.getElementById("updateTime").value = nowTime();
-  document.getElementById("introNote").value = defaultIntro;
   document.getElementById("extraNotes").value = "";
-
-  lights = JSON.parse(JSON.stringify(defaultLights));
-  aircons = JSON.parse(JSON.stringify(defaultAircons));
-  fans = JSON.parse(JSON.stringify(defaultFans));
-  tasks = JSON.parse(JSON.stringify(defaultTasks));
-  glass = JSON.parse(JSON.stringify(defaultGlass));
-  wc = JSON.parse(JSON.stringify(defaultWc));
-  endorsements = JSON.parse(JSON.stringify(defaultEndorsements));
 
   occWalkin = []; occMembership = []; occFlexi = []; occGuest1 = []; occGuest2 = [];
 
